@@ -1,38 +1,38 @@
 import type { Metadata } from "next";
-import { Quicksand, DM_Sans, Baloo_2 } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Outfit,
+  Instrument_Serif,
+} from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-const quicksand = Quicksand({
+const headingFont = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-quicksand",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-heading",
+  display: "swap",
 });
 
-const dmSans = DM_Sans({
+const bodyFont = Outfit({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-body",
+  display: "swap",
 });
 
-const baloo2 = Baloo_2({
+const accentFont = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-baloo-2",
-  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-accent",
+  weight: ["400"],
+  style: ["normal", "italic"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Sunny Vitamin – Clean Kids Vitamin Powder",
+  title: "Sunny Vitamin — Clean Kids Vitamin Powder & Rewards",
   description:
-    "Sunny Vitamin is a clean, delicious vitamin powder for kids with real ingredients, no junk, and a built-in rewards program.",
-  metadataBase: new URL("https://sunny-vitamin.example.com"),
-  openGraph: {
-    title: "Sunny Vitamin – Vitamins That Make Kids Smile",
-    description:
-      "Clean, delicious vitamin powder made with real ingredients. No gummies, no junk — just sunshine in every scoop.",
-    type: "website",
-  },
+    "A science-backed kids vitamin powder with 0g sugar, clean ingredients, and a built-in rewards program that makes healthy habits exciting.",
 };
 
 export default function RootLayout({
@@ -43,14 +43,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${quicksand.variable} ${dmSans.variable} ${baloo2.variable} antialiased bg-soft-peach text-deep-navy`}
+        className={`${headingFont.variable} ${bodyFont.variable} ${accentFont.variable} bg-cream-50 text-navy-900`}
       >
         <Providers>
-          <div className="min-h-screen flex flex-col">
+          <div className="flex min-h-screen flex-col">
             <Header />
-            <main className="flex-1">
-              <div className="page-container py-10">{children}</div>
-            </main>
+            <main className="flex-1">{children}</main>
             <Footer />
           </div>
         </Providers>

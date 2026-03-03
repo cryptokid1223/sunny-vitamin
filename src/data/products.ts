@@ -1,91 +1,55 @@
 export type Product = {
   id: string;
+  slug: string;
   name: string;
   type: "tub" | "travel" | "bundle";
-  flavor?: "original" | "berry" | "tropical" | "mixed";
   description: string;
   price: number;
+  compareAtPrice?: number;
   badge?: string;
+  highlight?: string;
 };
 
 export const products: Product[] = [
   {
-    id: "sunny-tub-original",
-    name: "Sunny Tub — Original Blend",
+    id: "sunny-tub",
+    slug: "sunny-tub",
+    name: "The Sunny Tub",
     type: "tub",
-    flavor: "original",
     description:
-      "30-day supply of premium vitamin powder with a reusable scoop. Light citrus flavor kids love.",
+      "30-day supply of premium vitamin powder with included scoop. Mix into water, juice, or smoothies for a new morning ritual.",
     price: 34.99,
+    compareAtPrice: 44.99,
+    badge: "Most Popular",
+    highlight: "Full-body daily nutrition",
   },
   {
-    id: "sunny-tub-berry",
-    name: "Sunny Tub — Berry Blast",
-    type: "tub",
-    flavor: "berry",
-    description:
-      "Bright berry flavor with the same clean, kid-approved formula. Perfect for smoothies.",
-    price: 34.99,
-  },
-  {
-    id: "sunny-tub-tropical",
-    name: "Sunny Tub — Tropical Twist",
-    type: "tub",
-    flavor: "tropical",
-    description:
-      "Sunshine-in-a-glass tropical flavor inspired by pineapple and mango.",
-    price: 34.99,
-  },
-  {
-    id: "sunny-travel-original",
-    name: "Sunny Travel Pack — Original Blend",
+    id: "travel-pack",
+    slug: "travel-pack",
+    name: "The Travel Pack",
     type: "travel",
-    flavor: "original",
     description:
-      "30 individual pouches of Original Blend. Tear, pour, and go for school or busy mornings.",
+      "30 individual tear-and-pour pouches for backpacks, lunchboxes, and carry-ons. Same premium formula, ultimate convenience.",
     price: 39.99,
-  },
-  {
-    id: "sunny-travel-berry",
-    name: "Sunny Travel Pack — Berry Blast",
-    type: "travel",
-    flavor: "berry",
-    description:
-      "Berry-forward powder in pre-measured pouches for mess-free, on-the-go vitamins.",
-    price: 39.99,
-  },
-  {
-    id: "sunny-travel-tropical",
-    name: "Sunny Travel Pack — Tropical Twist",
-    type: "travel",
-    flavor: "tropical",
-    description:
-      "Tropical Twist in grab-and-go pouches kids can enjoy anywhere.",
-    price: 39.99,
+    compareAtPrice: 49.99,
+    badge: "Perfect for on‑the‑go",
+    highlight: "Vitamins on the go",
   },
   {
     id: "sunny-bundle",
+    slug: "sunny-bundle",
     name: "The Sunny Bundle",
     type: "bundle",
-    flavor: "mixed",
     description:
-      "One Sunny Tub and one Sunny Travel Pack in your favorite flavor. Home and away, covered.",
-    price: 64.99,
-    badge: "Save $10",
-  },
-  {
-    id: "sunny-family-pack",
-    name: "The Sunny Family Pack",
-    type: "bundle",
-    flavor: "mixed",
-    description:
-      "Two Sunny Tubs and two Sunny Travel Packs for multi-kid households and big vitamin goals.",
-    price: 119.99,
-    badge: "Best Value",
+      "One Sunny Tub and one Travel Pack — the setup most families choose for home and away coverage.",
+    price: 59.99,
+    compareAtPrice: 79.99,
+    badge: "Best value — Save $20",
+    highlight: "Best value for home + travel",
   },
 ];
 
-export function getProductById(id: string) {
-  return products.find((p) => p.id === id);
+export function getProductBySlug(slug: string) {
+  return products.find((p) => p.slug === slug);
 }
 

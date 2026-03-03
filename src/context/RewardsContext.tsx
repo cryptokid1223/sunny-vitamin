@@ -9,58 +9,54 @@ import React, {
   useState,
 } from "react";
 
-type DayStatus = "empty" | "completed" | "missed";
-
-type RewardsState = {
-  year: number;
-  month: number; // 0-indexed
-  days: Record<number, DayStatus>;
-  goal: number;
-  selectedToyId?: string;
+type RewardToy = {
+  id: string;
+  name: string;
+  category: "boys" | "girls";
 };
 
 type RewardsContextValue = {
-  state: RewardsState;
-  markTodayComplete: () => void;
-  toggleDay: (day: number) => void;
-  selectToy: (toyId: string) => void;
-  completedCount: number;
-  streak: number;
-  unlocked: boolean;
+  completedDays: Record<string, boolean>;
+  selectedToy: RewardToy | null;
+  currentStreak: number;
+  monthlyProgress: number;
+  isRewardUnlocked: boolean;
+  markDayComplete: (dateKey: string) => void;
+  selectToy: (toy: RewardToy) => void;
+  confirmReward: () => void;
 };
 
-const RewardsContext = createContext<RewardsContextValue | undefined>(undefined);
+const RewardsContext = createContext<RewardsContextValue | undefined>(
+  undefined
+);
 
 const STORAGE_KEY = "sunny-rewards-v1";
 const GOAL_DAYS = 25;
 
-function createInitialState(): RewardsState {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = now.getMonth();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const days: Record<number, DayStatus> = {};
-  for (let d = 1; d <= daysInMonth; d++) {
-    days[d] = "empty";
-  }
-  return { year, month, days, goal: GOAL_DAYS };
+function getMonthKey(date: Date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
+    2,
+    "0"
+  )}`;
 }
 
-export const RewardsProvider = ({ children }: { children: React.ReactNode }) => {
-  const [state, setState] = useState<RewardsState>(() => createInitialState());
+export function RewardsProvider({ children }: { children: React.ReactNode }) {
+  const [completedDays, setCompletedDays] = useState<Record<string, boolean>>(
+    {}
+  );
+  const [selectedToy, setSelectedToy] = useState<RewardToy | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
-      const parsed = JSON.parse(raw) as RewardsState;
-      const now = new Date();
-      if (parsed.year === now.getFullYear() && parsed.month === now.getMonth()) {
-        setState(parsed);
-      } else {
-        setState(createInitialState());
-      }
+      const parsed = JSON.parse(raw) as {
+        completedDays: Record<string, boolean>;
+        selectedToy: RewardToy | null;
+      };
+      setCompletedDays(parsed.completedDays ?? {});
+      setSelectedToy(parsed.selectedToy ?? null);
     } catch {
       // ignore
     }
@@ -69,74 +65,72 @@ export const RewardsProvider = ({ children }: { children: React.ReactNode }) => 
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const data = JSON.stringify({ completedDays, selectedToy });
+      window.localStorage.setItem(STORAGE_KEY, data);
     } catch {
       // ignore
     }
-  }, [state]);
+  }, [completedDays, selectedToy]);
 
-  const markTodayComplete = useCallback(() => {
-    const now = new Date();
-    const today = now.getDate();
-    setState((prev) => ({
-      ...prev,
-      days: { ...prev.days, [today]: "completed" },
-    }));
+  const markDayComplete = useCallback((dateKey: string) => {
+    setCompletedDays((prev) => ({ ...prev, [dateKey]: true }));
   }, []);
 
-  const toggleDay = useCallback((day: number) => {
-    setState((prev) => {
-      const current = prev.days[day] ?? "empty";
-      const next: DayStatus =
-        current === "completed" ? "missed" : current === "missed" ? "empty" : "completed";
-      return {
-        ...prev,
-        days: { ...prev.days, [day]: next },
-      };
-    });
+  const selectToy = useCallback((toy: RewardToy) => {
+    setSelectedToy(toy);
   }, []);
 
-  const selectToy = useCallback((toyId: string) => {
-    setState((prev) => ({ ...prev, selectedToyId: toyId }));
+  const confirmReward = useCallback(() => {
+    // For now this simply persists; a real app might call an API
   }, []);
 
   const value = useMemo<RewardsContextValue>(() => {
-    const daysEntries = Object.entries(state.days);
-    const completedCount = daysEntries.filter(
-      ([, status]) => status === "completed"
-    ).length;
+    const today = new Date();
+    const monthKey = getMonthKey(today);
 
-    let streak = 0;
-    const now = new Date();
-    const today = now.getDate();
-    for (let d = today; d >= 1; d--) {
-      if (state.days[d] === "completed") streak++;
+    const monthEntries = Object.entries(completedDays).filter(([key]) =>
+      key.startsWith(monthKey)
+    );
+    const monthlyProgress = monthEntries.length;
+    const isRewardUnlocked = monthlyProgress >= GOAL_DAYS;
+
+    // compute current streak (backwards from today)
+    let currentStreak = 0;
+    for (let i = 0; ; i++) {
+      const date = new Date(today);
+      date.setDate(today.getDate() - i);
+      const key = `${getMonthKey(date)}-${String(date.getDate()).padStart(
+        2,
+        "0"
+      )}`;
+      if (completedDays[key]) currentStreak += 1;
       else break;
     }
 
-    const unlocked = completedCount >= state.goal;
-
     return {
-      state,
-      markTodayComplete,
-      toggleDay,
+      completedDays,
+      selectedToy,
+      currentStreak,
+      monthlyProgress,
+      isRewardUnlocked,
+      markDayComplete,
       selectToy,
-      completedCount,
-      streak,
-      unlocked,
+      confirmReward,
     };
-  }, [state, markTodayComplete, toggleDay, selectToy]);
+  }, [completedDays, selectedToy, markDayComplete, selectToy, confirmReward]);
 
   return (
-    <RewardsContext.Provider value={value}>{children}</RewardsContext.Provider>
+    <RewardsContext.Provider value={value}>
+      {children}
+    </RewardsContext.Provider>
   );
-};
+}
 
-export const useRewards = () => {
+export function useRewards() {
   const ctx = useContext(RewardsContext);
   if (!ctx) {
     throw new Error("useRewards must be used within a RewardsProvider");
   }
   return ctx;
-};
+}
 

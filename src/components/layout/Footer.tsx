@@ -1,73 +1,77 @@
 import Link from "next/link";
 
-const footerLinks = {
-  Shop: [
-    { href: "/shop", label: "All Products" },
-    { href: "/shop?filter=tubs", label: "Tubs" },
-    { href: "/shop?filter=travel", label: "Travel Packs" },
+const columns = {
+  Products: [
+    { href: "/products", label: "All Products" },
+    { href: "/products#tub", label: "The Sunny Tub" },
+    { href: "/products#travel", label: "The Travel Pack" },
+    { href: "/products#bundle", label: "The Sunny Bundle" },
   ],
-  About: [
-    { href: "/about", label: "Our Story" },
-    { href: "/about#team", label: "Team" },
-    { href: "/about#values", label: "Values" },
+  Company: [
+    { href: "/about", label: "About" },
+    { href: "/blog", label: "Blog" },
+    { href: "/faq", label: "FAQ" },
   ],
   Support: [
-    { href: "/faq", label: "FAQ" },
     { href: "/contact", label: "Contact" },
-    { href: "/cart", label: "Order Help" },
+    { href: "/shipping", label: "Shipping" },
+    { href: "/returns", label: "Returns" },
   ],
-  Legal: [
-    { href: "/terms", label: "Terms" },
-    { href: "/privacy", label: "Privacy" },
+  Connect: [
+    { href: "https://instagram.com", label: "Instagram" },
+    { href: "https://tiktok.com", label: "TikTok" },
+    { href: "https://facebook.com", label: "Facebook" },
   ],
 };
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-black/5 bg-cloud-white">
-      <div className="page-container py-10">
-        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-sm space-y-3">
+    <footer className="mt-24 border-t border-cream-200 bg-cream-50">
+      <div className="page-container py-12">
+        <div className="grid gap-10 md:grid-cols-[2fr,3fr]">
+          <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-2xl bg-sunny-yellow shadow-sm">
-                <span aria-hidden>☀️</span>
-              </div>
-              <span className="font-heading text-lg font-semibold text-deep-navy">
-                Sunny Vitamin
+              <span className="font-heading text-2xl font-semibold lowercase text-navy-900">
+                sunny
+              </span>
+              <span
+                aria-hidden
+                className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-sun-400"
+              >
+                <span className="block h-2 w-2 rounded-full bg-white" />
               </span>
             </div>
-            <p className="text-sm text-warm-gray">
-              Clean, delicious vitamin powder that makes healthy habits feel like
-              a celebration — for kids and parents.
+            <p className="max-w-md text-sm text-warm-gray">
+              Clean, science-backed kids vitamins that make daily nutrition feel
+              like a bright spot in the day.
             </p>
-            <form className="mt-4 flex flex-col gap-2 sm:flex-row">
+            <form className="mt-4 flex flex-col gap-3 sm:flex-row">
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="w-full rounded-full border border-black/5 bg-soft-cream px-4 py-2 text-sm outline-none ring-sunny-yellow/30 focus:ring-2"
+                className="w-full rounded-button border border-cream-200 bg-white px-4 py-3 text-sm outline-none ring-sun-200/40 focus:ring-2"
                 aria-label="Email address"
               />
               <button
                 type="submit"
-                className="whitespace-nowrap rounded-full bg-sunny-orange px-4 py-2 text-sm font-semibold text-deep-navy shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="rounded-button bg-sun-400 px-6 py-3 text-sm font-semibold text-navy-900 shadow-sun-soft transition hover:scale-[1.02]"
               >
-                Join the Sunshine Club
+                Join the sunshine ☀️
               </button>
             </form>
           </div>
-
-          <div className="grid flex-1 grid-cols-2 gap-6 text-sm sm:grid-cols-4">
-            {Object.entries(footerLinks).map(([section, links]) => (
-              <div key={section}>
-                <h3 className="font-heading text-xs font-semibold uppercase tracking-wide text-deep-navy">
-                  {section}
+          <div className="grid grid-cols-2 gap-6 text-sm md:grid-cols-4">
+            {Object.entries(columns).map(([heading, links]) => (
+              <div key={heading}>
+                <h3 className="mb-3 font-heading text-xs font-semibold uppercase tracking-[0.16em] text-navy-800">
+                  {heading}
                 </h3>
-                <ul className="mt-3 space-y-2 text-warm-gray">
+                <ul className="space-y-2 text-warm-gray">
                   {links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="transition hover:text-deep-navy"
+                        className="transition hover:text-navy-900"
                       >
                         {link.label}
                       </Link>
@@ -79,23 +83,19 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-black/5 pt-4 text-xs text-warm-gray sm:flex-row">
-          <p>© 2025 Sunny Vitamin. All rights reserved.</p>
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-medium uppercase tracking-wide">
-              Follow us
-            </span>
-            <div className="flex gap-2">
-              {["IG", "FB", "TT"].map((label) => (
-                <div
-                  key={label}
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-soft-cream text-[10px] font-semibold text-deep-navy shadow-sm"
-                  aria-hidden
-                >
-                  {label}
-                </div>
-              ))}
-            </div>
+        <div className="mt-8 border-t border-cream-200 pt-4 text-xs text-warm-gray">
+          <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
+            <p>
+              © 2025 Sunny Vitamin Co. ·{" "}
+              <Link href="/privacy" className="underline-offset-2 hover:underline">
+                Privacy
+              </Link>{" "}
+              ·{" "}
+              <Link href="/terms" className="underline-offset-2 hover:underline">
+                Terms
+              </Link>
+            </p>
+            <p>Made with love in the USA. Pediatrician approved. Third-party tested.</p>
           </div>
         </div>
       </div>

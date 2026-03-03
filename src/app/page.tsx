@@ -1,19 +1,10 @@
 import { Hero } from "@/components/home/Hero";
-import { HowItWorks } from "@/components/home/HowItWorks";
-import { ProductPreview } from "@/components/home/ProductPreview";
-import { Ingredients } from "@/components/home/Ingredients";
-import { RewardTeaser } from "@/components/home/RewardTeaser";
-import { Testimonials } from "@/components/home/Testimonials";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="space-y-16 pb-10">
+    <div className="space-y-0">
       <Hero />
-      <HowItWorks />
-      <ProductPreview />
-      <Ingredients />
-      <RewardTeaser />
-      <Testimonials />
+      {/* Other homepage sections (social proof, product showcase, etc.) would be added here */}
     </div>
   );
 }
