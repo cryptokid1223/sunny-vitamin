@@ -29,6 +29,9 @@ type CartContextValue = {
   clearCart: () => void;
   cartCount: number;
   cartTotal: number;
+  isCartOpen: boolean;
+  openCart: () => void;
+  closeCart: () => void;
 };
 
 const CartContext = createContext<CartContextValue | undefined>(undefined);
@@ -37,6 +40,7 @@ const STORAGE_KEY = "sunny-cart-v1";
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -65,7 +69,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         const flavor = options?.flavor;
         const subscription = options?.subscription ?? true;
         const quantity = options?.quantity ?? 1;
-        const key = `${product.id}-${flavor ?? "default"}-${
+        const key = `${product.slug}-${flavor ?? "default"}-${
           subscription ? "sub" : "one"
         }`;
         const existing = prev.find((item) => item.id === key);
@@ -112,6 +116,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const clearCart = useCallback(() => setItems([]), []);
 
+  const openCart = useCallback(() => setIsCartOpen(true), []);
+  const closeCart = useCallback(() => setIsCartOpen(false), []);
+
   const value = useMemo<CartContextValue>(() => {
     const cartCount = items.reduce((sum, item) => sum + item.quantity, 0);
     const cartTotal = items.reduce(
@@ -126,8 +133,20 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       clearCart,
       cartCount,
       cartTotal,
+      isCartOpen,
+      openCart,
+      closeCart,
     };
-  }, [items, addItem, updateQuantity, removeItem, clearCart]);
+  }, [
+    items,
+    addItem,
+    updateQuantity,
+    removeItem,
+    clearCart,
+    isCartOpen,
+    openCart,
+    closeCart,
+  ]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

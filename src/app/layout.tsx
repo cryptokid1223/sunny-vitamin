@@ -8,6 +8,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { CartDrawer } from "@/components/layout/CartDrawer";
 
 const headingFont = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -49,6 +50,7 @@ export default function RootLayout({
           <div className="flex min-h-screen flex-col">
             <Header />
             <main className="flex-1">{children}</main>
+            <CartDrawer />
             <Footer />
           </div>
         </Providers>

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 
 export function Hero() {
@@ -23,23 +24,29 @@ export function Hero() {
             sugar, no artificial anything. Just everything growing bodies need.
           </p>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Button size="lg">Start Your First Box</Button>
+            <Link href="/products">
+              <Button size="lg">Start Your First Box</Button>
+            </Link>
             <Button variant="outline" size="lg">
               See Ingredients
             </Button>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-warm-gray">
-            {["0g Sugar", "15 Vitamins", "No Artificial Colors", "Pediatrician Approved", "3rd Party Tested"].map(
-              (item) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-1 rounded-tag bg-cream-200 px-3 py-1"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-sage-400" />
-                  {item}
-                </span>
-              )
-            )}
+            {[
+              "0g Sugar",
+              "15 Vitamins",
+              "No Artificial Colors",
+              "Pediatrician Approved",
+              "3rd Party Tested",
+            ].map((item) => (
+              <span
+                key={item}
+                className="inline-flex items-center gap-1 rounded-tag bg-cream-200 px-3 py-1"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-sage-400" />
+                {item}
+              </span>
+            ))}
           </div>
         </div>
         <div className="flex-1">

@@ -1,51 +1,73 @@
 export type Product = {
-  id: string;
   slug: string;
   name: string;
-  type: "tub" | "travel" | "bundle";
+  tagline: string;
   description: string;
   price: number;
-  compareAtPrice?: number;
-  badge?: string;
-  highlight?: string;
+  originalPrice: number;
+  badge: string;
+  color: "sage" | "coral" | "sun";
+  flavors: string[];
+  features: string[];
 };
 
 export const products: Product[] = [
   {
-    id: "sunny-tub",
     slug: "sunny-tub",
     name: "The Sunny Tub",
-    type: "tub",
+    tagline: "30-day supply of premium vitamin powder",
     description:
-      "30-day supply of premium vitamin powder with included scoop. Mix into water, juice, or smoothies for a new morning ritual.",
+      "Everything your child needs in one daily scoop. Our signature tub comes with a custom scoop and 30 servings of clean, science-backed vitamin powder. Mix into water, juice, smoothies, or even yogurt.",
     price: 34.99,
-    compareAtPrice: 44.99,
-    badge: "Most Popular",
-    highlight: "Full-body daily nutrition",
+    originalPrice: 44.99,
+    badge: "MOST POPULAR",
+    color: "sage",
+    flavors: ["Original", "Berry Blast", "Tropical Twist"],
+    features: [
+      "30 servings per tub",
+      "Includes measuring scoop",
+      "15 essential vitamins & minerals",
+      "0g added sugar",
+      "Mixes into any drink",
+    ],
   },
   {
-    id: "travel-pack",
     slug: "travel-pack",
     name: "The Travel Pack",
-    type: "travel",
+    tagline: "30 individual pouches for on-the-go nutrition",
     description:
-      "30 individual tear-and-pour pouches for backpacks, lunchboxes, and carry-ons. Same premium formula, ultimate convenience.",
+      "The same premium formula in perfectly portioned single-serve pouches. Tear, pour into any drink, and go. Perfect for school lunches, travel days, sleepovers, and busy mornings.",
     price: 39.99,
-    compareAtPrice: 49.99,
-    badge: "Perfect for on‑the‑go",
-    highlight: "Vitamins on the go",
+    originalPrice: 49.99,
+    badge: "PERFECT FOR ON-THE-GO",
+    color: "coral",
+    flavors: ["Original", "Berry Blast", "Tropical Twist"],
+    features: [
+      "30 individual pouches",
+      "Tear-and-pour convenience",
+      "15 essential vitamins & minerals",
+      "0g added sugar",
+      "TSA-friendly size",
+    ],
   },
   {
-    id: "sunny-bundle",
     slug: "sunny-bundle",
     name: "The Sunny Bundle",
-    type: "bundle",
+    tagline: "1 Tub + 1 Travel Pack — Best Value",
     description:
-      "One Sunny Tub and one Travel Pack — the setup most families choose for home and away coverage.",
+      "The complete Sunny Vitamin setup. Keep the tub at home for your morning routine, and stash travel packs in backpacks, gym bags, and suitcases. Most families choose this.",
     price: 59.99,
-    compareAtPrice: 79.99,
-    badge: "Best value — Save $20",
-    highlight: "Best value for home + travel",
+    originalPrice: 79.98,
+    badge: "BEST VALUE — SAVE $20",
+    color: "sun",
+    flavors: ["Original", "Berry Blast", "Tropical Twist"],
+    features: [
+      "1 full-size tub (30 servings)",
+      "30 travel pouches",
+      "15 essential vitamins & minerals",
+      "0g added sugar",
+      "Free shipping always",
+    ],
   },
 ];
 

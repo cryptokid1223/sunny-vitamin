@@ -17,7 +17,7 @@ const navLinks = [
 
 export function Header() {
   const pathname = usePathname();
-  const { cartCount } = useCart();
+  const { cartCount, openCart } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -87,9 +87,10 @@ export function Header() {
             >
               Get Started
             </Link>
-            <Link
-              href="/cart"
+            <button
+              type="button"
               aria-label="Cart"
+              onClick={openCart}
               className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-cream-200 bg-white text-navy-900 shadow-subtle transition hover:scale-[1.03]"
             >
               <ShoppingCart className="h-5 w-5" />
@@ -98,7 +99,7 @@ export function Header() {
                   {cartCount}
                 </span>
               )}
-            </Link>
+            </button>
             <button
               type="button"
               aria-label="Open navigation"
