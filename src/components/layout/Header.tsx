@@ -10,7 +10,7 @@ import { MobileMenu } from "./MobileMenu";
 
 const navLinks = [
   { href: "/products", label: "Products" },
-  { href: "/#how-it-works", label: "How It Works" },
+  { href: "/how-it-works", label: "How It Works" },
   { href: "/rewards", label: "Rewards" },
   { href: "/about", label: "Our Story" },
 ];

@@ -122,7 +122,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<CartContextValue>(() => {
     const cartCount = items.reduce((sum, item) => sum + item.quantity, 0);
     const cartTotal = items.reduce(
-      (sum, item) => sum + item.product.price * item.quantity,
+      (sum, item) =>
+        sum +
+        (item.subscription
+          ? item.product.price
+          : item.product.originalPrice) *
+          item.quantity,
       0
     );
     return {

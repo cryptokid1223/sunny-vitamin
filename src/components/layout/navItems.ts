@@ -6,7 +6,7 @@ export const navItems = [
     icon: "🛒",
   },
   {
-    href: "/#how-it-works",
+    href: "/how-it-works",
     label: "How It Works",
     description: "See the three-step ritual.",
     icon: "📋",

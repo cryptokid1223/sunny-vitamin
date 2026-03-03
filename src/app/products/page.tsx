@@ -1,6 +1,7 @@
  "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { products } from "@/data/products";
 import { Button } from "@/components/ui/Button";
 import { useCart } from "@/context/CartContext";
@@ -81,7 +82,7 @@ export default function ProductsPage() {
 
 function ProductCard({ product }: { product: (typeof products)[number] }) {
   const { addItem } = useCart();
-  const subscription = true;
+  const [isSubscription, setIsSubscription] = useState(true);
 
   return (
     <article className="flex flex-col rounded-card bg-white p-5 shadow-subtle ring-1 ring-cream-200">
@@ -99,23 +100,36 @@ function ProductCard({ product }: { product: (typeof products)[number] }) {
         <p className="text-xs text-warm-gray">{product.tagline}</p>
         <FlavorDots />
         <SubscriptionToggle
-          subscription={subscription}
-          onChange={() => {
-            /* demo only */
-          }}
+          subscription={isSubscription}
+          onChange={setIsSubscription}
         />
         <div className="flex items-baseline gap-2 pt-1">
           <span className="text-lg font-semibold text-navy-900">
-            ${product.price.toFixed(2)}/month
+            $
+            {(
+              isSubscription ? product.price : product.originalPrice
+            ).toFixed(2)}
+            {isSubscription ? "/month" : ""}
           </span>
-          <span className="text-xs text-warm-gray line-through">
-            ${product.originalPrice.toFixed(2)}
-          </span>
+          {isSubscription && (
+            <>
+              <span className="text-xs text-warm-gray line-through">
+                ${product.originalPrice.toFixed(2)}
+              </span>
+              <span className="rounded-full bg-sun-100 px-2 py-0.5 text-[11px] font-medium text-navy-900">
+                Save{" "}
+                {Math.round(
+                  (1 - product.price / product.originalPrice) * 100
+                )}
+                %
+              </span>
+            </>
+          )}
         </div>
         <Button
           fullWidth
           size="md"
-          onClick={() => addItem(product, { subscription: true })}
+          onClick={() => addItem(product, { subscription: isSubscription })}
         >
           Add to Cart
         </Button>

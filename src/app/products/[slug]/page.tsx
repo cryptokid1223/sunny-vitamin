@@ -2,6 +2,7 @@
 
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { useState } from "react";
 import { products, getProductBySlug } from "@/data/products";
 import { Button } from "@/components/ui/Button";
 import { useCart } from "@/context/CartContext";
@@ -36,6 +37,7 @@ export default function ProductDetailPage({ params }: Props) {
 
 function ProductDetail({ product }: { product: (typeof products)[number] }) {
   const { addItem } = useCart();
+  const [isSubscription, setIsSubscription] = useState(true);
 
   return (
     <div className="section bg-cream-50">
@@ -84,22 +86,59 @@ function ProductDetail({ product }: { product: (typeof products)[number] }) {
             <div className="space-y-2 border-y border-cream-200 py-3">
               <div className="flex items-baseline gap-2">
                 <span className="text-2xl font-semibold text-navy-900">
-                  ${product.price.toFixed(2)}/month
+                  $
+                  {(
+                    isSubscription ? product.price : product.originalPrice
+                  ).toFixed(2)}
+                  {isSubscription ? "/month" : ""}
                 </span>
-                <span className="text-sm text-warm-gray line-through">
-                  ${product.originalPrice.toFixed(2)}
-                </span>
-                <span className="rounded-full bg-sun-100 px-2 py-0.5 text-[11px] font-medium text-navy-900">
-                  Save{" "}
-                  {Math.round(
-                    (1 - product.price / product.originalPrice) * 100
-                  )}
-                  %
-                </span>
+                {isSubscription && (
+                  <>
+                    <span className="text-sm text-warm-gray line-through">
+                      ${product.originalPrice.toFixed(2)}
+                    </span>
+                    <span className="rounded-full bg-sun-100 px-2 py-0.5 text-[11px] font-medium text-navy-900">
+                      Save{" "}
+                      {Math.round(
+                        (1 - product.price / product.originalPrice) * 100
+                      )}
+                      %
+                    </span>
+                  </>
+                )}
               </div>
-              <p className="text-xs text-warm-gray">
-                Subscribe &amp; save. Cancel anytime.
-              </p>
+              <div className="flex items-center justify-between">
+                <button
+                  type="button"
+                  className="inline-flex items-center rounded-full bg-cream-100 p-1 text-xs"
+                >
+                  <span
+                    onClick={() => setIsSubscription(true)}
+                    className={`cursor-pointer rounded-full px-3 py-1 ${
+                      isSubscription
+                        ? "bg-white text-navy-900 shadow-subtle"
+                        : "text-warm-gray"
+                    }`}
+                  >
+                    Subscribe &amp; Save
+                  </span>
+                  <span
+                    onClick={() => setIsSubscription(false)}
+                    className={`cursor-pointer rounded-full px-3 py-1 ${
+                      !isSubscription
+                        ? "bg-white text-navy-900 shadow-subtle"
+                        : "text-warm-gray"
+                    }`}
+                  >
+                    One-time
+                  </span>
+                </button>
+                <p className="text-xs text-warm-gray">
+                  {isSubscription
+                    ? "Subscribe & save. Cancel anytime."
+                    : "One-time purchase, no commitment."}
+                </p>
+              </div>
             </div>
 
             <div className="space-y-3">
@@ -124,7 +163,7 @@ function ProductDetail({ product }: { product: (typeof products)[number] }) {
             <Button
               fullWidth
               size="lg"
-              onClick={() => addItem(product, { subscription: true })}
+              onClick={() => addItem(product, { subscription: isSubscription })}
             >
               Add to Cart
             </Button>
